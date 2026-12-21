@@ -23,7 +23,14 @@ function toon(stap, extra={}) {
  function knop(label,actie=()=>toon(stap+1)){
    const b=document.createElement('button')
    b.textContent=label
-   b.onclick=actie
+   b.onclick=()=>{
+     const vorige=state
+     actie()
+     if(stap===6 && !vorige.start) speel('aftellen')
+     else if(state.stap===7) speel('finale')
+     else if(state.stap%2 || state.tijd!=null) speel('feest')
+     else speel('bel')
+   }
    main.append(b)
  }
  function winnaar(zoon){
@@ -91,6 +98,7 @@ function toon(stap, extra={}) {
 function seconden(ms){return (ms/1000).toFixed(2).replace('.',',')}
 document.querySelector('#reset').onclick=()=>{
  if(confirm('Alle voortgang wissen en opnieuw beginnen?')){
+   stil()
    state={}
    toon(0)
  }

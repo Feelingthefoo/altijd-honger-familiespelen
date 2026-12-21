@@ -8,6 +8,7 @@ Leg een uitgerolde dropveter, zes spekjes en twee Ferrero Rocher klaar. Reken op
 
 - index.html bevat de pagina en resetknop.
 - spel.js bevat introducties, tongbrekers, schermteksten, spelregels en lokale opslag.
+- geluid.js maakt belletjes, tromgeroffel, een startsignaal, fanfare en applaus in de browser. Geluid begint bij de eerste knopdruk. De geluidknop onder het spel onthoudt je keuze. Na verversen loopt de klok door zonder de geluiden opnieuw af te spelen.
 - stijl.css regelt opmaak en animaties.
 - show.png bevat het podium inclusief titel en beker.
 - qr.svg en qr.png zijn voor het gedicht. Druk bij voorkeur de SVG vierkant af op 4 cm inclusief witte rand.

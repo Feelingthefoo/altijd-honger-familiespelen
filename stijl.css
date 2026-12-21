@@ -21,3 +21,5 @@ i:nth-child(3n+1){background:#fff}
 @keyframes val{to{transform:translateY(110vh) rotate(760deg) rotateY(500deg)}}
 @media(prefers-reduced-motion:no-preference){h1,em{animation:op .4s ease-out}}
 @keyframes op{from{opacity:0;transform:translateY(8px)}}
+#geluid{width:auto;padding:12px 18px;font:600 15px system-ui;background:#111b34;color:#ffda87;border:1px solid;box-shadow:none}
+#geluid[aria-pressed=false]{color:#bbc3d7}
