@@ -3,6 +3,9 @@ const schakelaar = document.querySelector('#geluid')
 const voorkeur = 'familiespelen26-geluid'
 let aan = true
 let audio, mix, ruis
+const melding = document.querySelector('#melding')
+const testknop = document.querySelector('#testgeluid')
+testknop.onclick = ()=>speel('test')
 try { aan = localStorage.getItem(voorkeur) !== 'uit' } catch {}
 
 function label(){
@@ -19,25 +22,32 @@ schakelaar.onclick = ()=>{
 }
 
 function stil(){
+  melding.textContent = ''
   mix?.disconnect()
   mix = null
 }
 
-function speel(effect){
-  if(!aan) return
+async function speel(effect){
+  if(!aan && effect!=='test') return
   try {
-    audio ??= new AudioContext()
-    if(audio.state !== 'running') audio.resume().catch(()=>{})
     stil()
+    if(!audio || audio.state==='closed') audio = new AudioContext()
     mix = audio.createGain()
-    mix.gain.value = 0.45
+    const actief = mix
+    if(audio.state !== 'running'){
+      melding.textContent = 'Tik op Test geluid als je niets hoort.'
+      await audio.resume()
+      if(actief!==mix) return
+    }
+    melding.textContent = effect==='test' ? 'Vier tonen. Niets gehoord? Controleer het tabblad en de volumemixer.' : ''
+    mix.gain.value = 0.65
     mix.connect(audio.destination)
     if(!ruis){
       ruis = audio.createBuffer(1,audio.sampleRate,audio.sampleRate)
       const data = ruis.getChannelData(0)
       for(let i=0;i<data.length;i++) data[i]=Math.random()*2-1
     }
-    const begin = audio.currentTime
+    const begin = audio.currentTime + 0.03
     function klank(offset,hz,duur,volume,slag=false){
       const t = begin+offset
       const bron = slag ? audio.createBufferSource() : audio.createOscillator()
@@ -55,12 +65,15 @@ function speel(effect){
       }
       niveau.gain.setValueAtTime(0,t)
       niveau.gain.linearRampToValueAtTime(volume,t+0.005)
+      if(!slag) niveau.gain.setValueAtTime(volume,t+duur*0.18)
       niveau.gain.exponentialRampToValueAtTime(0.0001,t+duur)
       niveau.connect(mix)
       bron.start(t)
       bron.stop(t+duur)
     }
-    if(effect==='aftellen'){
+    if(effect==='test'){
+      ;[392,494,587,784].forEach((hz,i)=>klank(i*0.42,hz,0.95,0.48))
+    } else if(effect==='aftellen'){
       for(let i=0;i<3;i++) klank(i,523,0.42,0.65)
       for(let i=0;i<48;i++) klank(i/16,900+i*12,0.18,0.08+i*0.006,true)
       klank(3,1046,0.85,0.7)
@@ -81,7 +94,6 @@ function speel(effect){
       noten.forEach((hz,i)=>klank(i*0.11,hz,0.65,0.46))
     }
   } catch {
-    schakelaar.disabled = true
-    schakelaar.textContent = 'Geluid niet beschikbaar'
+    melding.textContent = 'Audio starten mislukt. Controleer de geluidsrechten en probeer opnieuw.'
   }
 }

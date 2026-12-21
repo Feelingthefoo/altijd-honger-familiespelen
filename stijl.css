@@ -23,3 +23,4 @@ i:nth-child(3n+1){background:#fff}
 @keyframes op{from{opacity:0;transform:translateY(8px)}}
 #geluid{width:auto;padding:12px 18px;font:600 15px system-ui;background:#111b34;color:#ffda87;border:1px solid;box-shadow:none}
 #geluid[aria-pressed=false]{color:#bbc3d7}
+#testgeluid{width:auto;font:600 15px system-ui;padding:12px 16px}
