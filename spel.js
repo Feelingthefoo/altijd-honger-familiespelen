@@ -140,7 +140,10 @@ document.querySelector('#reset').onclick=()=>{
 }
 toon(state.stap||0)
 function startOpening(){
-  if(state.stap===0 && aan && muziek.paused) soundtrack(0)
+  if(aan && muziek.paused && (nummer===-1 || nummer===0 || nummer===5)){
+    if(state.stap===0) soundtrack(0)
+    if(state.stap===7) soundtrack(5)
+  }
 }
 muziek.addEventListener('playing',()=>{
   const intro=document.querySelector('#intro')

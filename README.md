@@ -25,3 +25,8 @@ De vijf bestanden show0.mp3 tot en met show4.mp3 bevatten de opening, drie opdra
 De website gebruikt geen externe diensten of scripts. Wijzigingen op main gaan na activering automatisch live.
 
 
+
+## Cadeau en trofee
+Na de fanfare herhaalt show5.mp3 zich tot je geluid uitschakelt of teruggaat.
+
+Print trofee/Sarah.stl plat met letters boven, op 100%, zonder supports. Kies 0,20 mm inclusief eerste laag, 3 wanden en 15% infill. Gebruik Midnight Blaze tot en met 5,0 mm en wissel naar wit voor de eerste reliëflaag (laag 26). Print Voet.stl apart in Midnight Blaze met de sleuf omhoog. Pastest.stl is een optionele proef van de sleuf. Schuif de lip van de beker in de voet. De sleuf meet 64,6 bij 5,5 mm voor een lip van 64 bij 5 mm.

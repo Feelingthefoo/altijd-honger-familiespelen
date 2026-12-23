@@ -8,6 +8,9 @@ const testknop = document.querySelector('#testgeluid')
 const muziek = new Audio()
 const prijs = new Audio()
 let nummer = -1
+muziek.addEventListener('ended',()=>{
+  if(aan && nummer===4 && muziek.ended && state.stap===7) soundtrack(5)
+})
 function soundtrack(n, klaar=0){
   if(!aan) return
   const start = speler=>speler.play().catch(e=>{
@@ -27,7 +30,7 @@ function soundtrack(n, klaar=0){
     muziek.src='show'+n+'.mp3'
     muziek.loop=n!==4
   }
-  muziek.volume=n===4?0.78:0.23
+  muziek.volume=n===4?0.78:n===5?0.18:0.23
   if(klaar===3){
     muziek.pause()
     prijs.onended=()=>{if(aan && nummer===4) start(muziek)}
@@ -57,7 +60,7 @@ schakelaar.onclick = ()=>{
   aan = !aan
   label()
   try { localStorage.setItem(voorkeur, aan ? 'aan' : 'uit') } catch {}
-  if(aan) soundtrack(Math.ceil(state.stap/2))
+  if(aan) soundtrack(state.stap===7?5:Math.ceil(state.stap/2))
   else stopShow()
 }
 
