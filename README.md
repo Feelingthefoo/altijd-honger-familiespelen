@@ -15,18 +15,12 @@ Leg een uitgerolde dropveter, twaalf kleine spekjes en twee Ferrero Rocher klaar
 
 De vijf bestanden show0.mp3 tot en met show4.mp3 bevatten de opening, drie opdrachtdeuntjes en de finale. De drie OOT_SilverRupee-bestanden klinken bij voltooiing. Controleer vóór openbaar maken of je de geluiden publiek mag delen. Vervang ze zo nodig door eigen WAV-bestanden met dezelfde namen. De map masters blijft lokaal.
 
-## Vlak voor kerst
-
-1. Controleer of alle bestanden en de commitgeschiedenis openbaar mogen worden, inclusief Sarahs naam.
-2. Open [de repository](https://github.com/Feelingthefoo/altijd-honger-familiespelen) en kies Settings → General → Danger Zone → Change repository visibility → Public. Bevestig de wijziging.
-3. Kies Settings → Pages → Build and deployment → Deploy from a branch. Selecteer main en /(root) en klik Save.
-4. Wacht tot de publicatie klaar is. Open https://feelingthefoo.github.io/altijd-honger-familiespelen/ in een privévenster en scan het geprinte gedicht met je telefoon. Controleer het welkomstscherm. Bij een afwijkend domein moet je de QR-code vervangen.
-
-De website gebruikt geen externe diensten of scripts. Wijzigingen op main gaan na activering automatisch live.
-
-
-
 ## Cadeau en trofee
 Na de fanfare herhaalt show5.mp3 zich tot je geluid uitschakelt of teruggaat.
 
 Print trofee/Sarah.stl plat met letters boven, op 100%, zonder supports. Kies 0,20 mm inclusief eerste laag, 3 wanden en 15% infill. Gebruik Midnight Blaze tot en met 5,0 mm en wissel naar wit voor de eerste reliëflaag (laag 26). Print Voet.stl apart in Midnight Blaze met de sleuf omhoog. Pastest.stl is een optionele proef van de sleuf. Schuif de lip van de beker in de voet. De sleuf meet 64,6 bij 5,5 mm voor een lip van 64 bij 5 mm.
+
+## Vrijstaande 3D-beker
+Print Beker3D.stl rechtop op de voet, 0,20 mm inclusief eerste laag, 3 wanden, 12–15% gyroid. Gebruik boomsteunen vanaf de bouwplaat bij de oren. Controleer in de slicer de onderzijde van de oren. Wissel na 150 mm naar wit voor de bovenrand en de toppen van de oren. Print Naamplaat.stl apart met de letters omhoog. Wissel na 2 mm naar wit. Lijm het plaatje midden op de voorzijde tussen de randen van de voet. De STL-bestanden bevatten geen kleurinformatie.
+
+[Speel op GitHub Pages](https://feelingthefoo.github.io/altijd-honger-familiespelen/)
