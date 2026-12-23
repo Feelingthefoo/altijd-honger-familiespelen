@@ -11,6 +11,11 @@ let nummer = -1
 function soundtrack(n, klaar=0){
   if(!aan) return
   const start = speler=>speler.play().catch(e=>{
+    if(n===0 && e.name==='NotAllowedError' && nummer===0){
+      const intro=document.querySelector('#intro')
+      if(intro) intro.textContent='♫ Tik om de openingsmuziek te starten'
+      return
+    }
     if(e.name!=='AbortError') melding.textContent='Tik op Test geluid om audio te starten.'
   })
   if(klaar){

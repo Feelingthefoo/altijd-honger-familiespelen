@@ -8,7 +8,7 @@ Leg een uitgerolde dropveter, twaalf kleine spekjes en twee Ferrero Rocher klaar
 
 - index.html bevat de pagina en resetknop.
 - spel.js bevat introducties, tongbrekers, schermteksten, spelregels en lokale opslag.
-- geluid.js maakt belletjes, tromgeroffel, een startsignaal, fanfare en applaus in de browser. Start de openingsmuziek met de muziekknop of begin direct met spelen. Test geluid schakelt ook het spelgeluid in. De geluidknop onder het spel onthoudt je keuze. Na verversen loopt de klok door zonder de geluiden opnieuw af te spelen.
+- geluid.js maakt belletjes, tromgeroffel, een startsignaal, fanfare en applaus in de browser. De openingsmuziek start automatisch als de browser dit toestaat. Tik anders op de afbeelding of de muziekknop. Test geluid schakelt ook het spelgeluid in. De geluidknop onder het spel onthoudt je keuze. Na verversen loopt de klok door zonder de geluiden opnieuw af te spelen.
 - stijl.css regelt opmaak en animaties.
 - show.png bevat het podium inclusief titel en beker.
 - qr.svg en qr.png zijn voor het gedicht. Druk bij voorkeur de SVG vierkant af op 4 cm inclusief witte rand.
@@ -23,4 +23,5 @@ De vijf bestanden show0.mp3 tot en met show4.mp3 bevatten de opening, drie opdra
 4. Wacht tot de publicatie klaar is. Open https://feelingthefoo.github.io/altijd-honger-familiespelen/ in een privévenster en scan het geprinte gedicht met je telefoon. Controleer het welkomstscherm. Bij een afwijkend domein moet je de QR-code vervangen.
 
 De website gebruikt geen externe diensten of scripts. Wijzigingen op main gaan na activering automatisch live.
+
 

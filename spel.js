@@ -139,3 +139,18 @@ document.querySelector('#reset').onclick=()=>{
  }
 }
 toon(state.stap||0)
+function startOpening(){
+  if(state.stap===0 && aan && muziek.paused) soundtrack(0)
+}
+muziek.addEventListener('playing',()=>{
+  const intro=document.querySelector('#intro')
+  if(intro && nummer===0) intro.hidden=true
+})
+muziek.addEventListener('pause',()=>{
+  const intro=document.querySelector('#intro')
+  if(intro) intro.hidden=false
+})
+document.addEventListener('click',e=>{
+  if(!e.target.closest('button')) startOpening()
+})
+startOpening()
