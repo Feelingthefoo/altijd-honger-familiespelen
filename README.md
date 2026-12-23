@@ -2,16 +2,18 @@
 
 Open index.html in Edge of start in deze map met `py -3 -m http.server 8000 --bind 127.0.0.1` en bezoek http://127.0.0.1:8000/. Gebruik dezelfde browser en URL om verder te spelen. Onderaan wist Opnieuw beginnen na bevestiging de voortgang.
 
-Leg een uitgerolde dropveter, zes spekjes en twee Ferrero Rocher klaar. Reken op 5–10 minuten inclusief de jury. Laat een toeschouwer de punten tellen en de stopwatch bedienen.
+Leg een uitgerolde dropveter, twaalf kleine spekjes en twee Ferrero Rocher klaar. Reken op 5–10 minuten inclusief de jury. Laat een toeschouwer de punten tellen en de stopwatch bedienen.
 
 ## Bestanden
 
 - index.html bevat de pagina en resetknop.
 - spel.js bevat introducties, tongbrekers, schermteksten, spelregels en lokale opslag.
-- geluid.js maakt belletjes, tromgeroffel, een startsignaal, fanfare en applaus in de browser. Geluid begint bij de eerste knopdruk. De geluidknop onder het spel onthoudt je keuze. Na verversen loopt de klok door zonder de geluiden opnieuw af te spelen.
+- geluid.js maakt belletjes, tromgeroffel, een startsignaal, fanfare en applaus in de browser. Start de openingsmuziek met de muziekknop of begin direct met spelen. Test geluid schakelt ook het spelgeluid in. De geluidknop onder het spel onthoudt je keuze. Na verversen loopt de klok door zonder de geluiden opnieuw af te spelen.
 - stijl.css regelt opmaak en animaties.
 - show.png bevat het podium inclusief titel en beker.
 - qr.svg en qr.png zijn voor het gedicht. Druk bij voorkeur de SVG vierkant af op 4 cm inclusief witte rand.
+
+De vijf bestanden show0.mp3 tot en met show4.mp3 bevatten de opening, drie opdrachtdeuntjes en de finale. De drie OOT_SilverRupee-bestanden klinken bij voltooiing. Controleer vóór openbaar maken of je de geluiden publiek mag delen. Vervang ze zo nodig door eigen WAV-bestanden met dezelfde namen. De map masters blijft lokaal.
 
 ## Vlak voor kerst
 
@@ -21,3 +23,4 @@ Leg een uitgerolde dropveter, zes spekjes en twee Ferrero Rocher klaar. Reken op
 4. Wacht tot de publicatie klaar is. Open https://feelingthefoo.github.io/altijd-honger-familiespelen/ in een privévenster en scan het geprinte gedicht met je telefoon. Controleer het welkomstscherm. Bij een afwijkend domein moet je de QR-code vervangen.
 
 De website gebruikt geen externe diensten of scripts. Wijzigingen op main gaan na activering automatisch live.
+

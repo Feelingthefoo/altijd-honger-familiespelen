@@ -1,7 +1,7 @@
 const proeven = [
  ['Liefde gaat door de maag','je man','Eén uitgerolde dropveter','Vergeet Parijs. Vanavond ligt de stad van de liefde precies halverwege een dropveter.'],
- ['De grote spekjesstrijd','je oudste zoon','Zes spekjes','De jury let op uitspraak. Wie de jury aan het lachen maakt, krijgt eeuwige waardering en precies nul bonuspunten.'],
- ['Het chocoladeduel','je jongste zoon','Twee Ferrero Rocher-chocolaatjes','Goudfolie. Twee paar handen. Eén vraag. Wie krijgt als eerste dat laatste eigenwijze stukje papier los?']
+ ['De grote spekjesstrijd','Matthias','Twaalf kleine spekjes','De jury let op uitspraak. Wie de jury aan het lachen maakt, krijgt eeuwige waardering en precies nul bonuspunten.'],
+ ['Het chocoladeduel','Artuur','Twee Ferrero Rocher-chocolaatjes','Goudfolie. Twee paar handen. Eén vraag. Wie krijgt als eerste dat laatste eigenwijze stukje papier los?']
 ]
 const zinnen = [
  'De kat krabt de krullen van de trap.',
@@ -15,6 +15,7 @@ try { state = JSON.parse(localStorage.getItem(key)) || {} } catch {}
 let timer
 function toon(stap, extra={}) {
  clearInterval(timer)
+ main.classList.toggle('opening',stap===0)
  state = {...state,...extra,stap}
  try { localStorage.setItem(key,JSON.stringify(state)) } catch {}
  const nr = Math.floor((stap+1)/2)
@@ -26,9 +27,10 @@ function toon(stap, extra={}) {
    b.onclick=()=>{
      const vorige=state
      actie()
-     if(stap===6 && !vorige.start) speel('aftellen')
-     else if(state.stap===7) speel('finale')
-     else if(state.stap%2 || state.tijd!=null) speel('feest')
+     const klaar=stap>0 && stap%2===0 && state.stap===stap+1
+     soundtrack(Math.ceil(state.stap/2),klaar?nr:0)
+     if(klaar) stil()
+     else if(stap===6 && !vorige.start) speel('aftellen')
      else speel('bel')
    }
    main.append(b)
@@ -42,6 +44,11 @@ function toon(stap, extra={}) {
    <em>Drie uitdagingen. Eén gezin.<br>Eeuwige roem.</em>
    <h2>Welkom, Sarah!</h2><p>Roep je man en je beide zoons erbij. Voor deze drie opdrachten heb je ze alle drie nodig. En een beetje trek.</p>`)
    knop('Laat de spelen beginnen!')
+   blok('<button class="sub" id="intro">♫ Speel de openingsmuziek</button>')
+   document.querySelector('#intro').onclick=()=>{
+     if(!aan) schakelaar.click()
+     else soundtrack(0)
+   }
  } else if(stap===7){
    blok(`<img class="prijs" src="show.png" alt="De gouden trofee"><h1>Gefeliciteerd, Sarah!</h1>
    <p>Je hebt samen met je gezin alle drie de uitdagingen van De Grote Altijd Honger Familiespelen 2026 doorstaan.</p>
@@ -61,20 +68,37 @@ function toon(stap, extra={}) {
    knop('Naar de spelregels')
  } else if(stap===2){
    blok(`<h1>De dropkus</h1><p>Ga tegenover elkaar staan en neem ieder een uiteinde tussen je lippen. Handen op de rug.</p><p>Eet rustig naar het midden, zoals in Lady en de Vagebond. Niet trekken. Is de veter op? Dan beslist de romantiek over de laatste centimeter.</p>`)
-   knop('Opdracht voltooid!')
+   if(!state.einde) knop('Start · 30 seconden',()=>toon(2,{einde:Date.now()+30000}))
+   else {
+     blok('<output></output><p>De klok is voor de spanning. Eet rustig verder als de tijd om is.</p>')
+     const klok=main.querySelector('output')
+     let laatste
+     function tel(){
+       const s=Math.max(0,Math.ceil((state.einde-Date.now())/1000))
+       if(s===laatste) return
+       if(s<=5 && laatste!==undefined) speel(s?'bel':'feest')
+       laatste=s
+       klok.textContent=s?s+' s':'Tijd!'
+       if(!s) clearInterval(timer)
+     }
+     timer=setInterval(tel,100)
+     tel()
+     knop('Opdracht voltooid!')
+   }
  } else if(stap===4){
    const beurt=state.beurt||0
    if(beurt<zinnen.length*2){
-     blok(`<h1>Ronde ${1+Math.floor(beurt/2)} van ${zinnen.length}</h1><small>${beurt%2?'Oudste zoon':'Sarah'} is aan de beurt</small>
-     <p>Eet rustig één spekje en slik het helemaal door. Zeg pas met een lege mond drie keer achter elkaar hardop deze zin.</p>
+     const ronde=1+Math.floor(beurt/2)
+     blok(`<h1>Ronde ${ronde} van ${zinnen.length}</h1><small>${beurt%2?'Matthias':'Sarah'} is aan de beurt</small>
+     <p>Eet ${ronde===1?'één spekje':ronde+' spekjes, één voor één'}. Slik alles door. Zeg met een lege mond deze zin drie keer achter elkaar.</p>
      <em>“${zinnen[Math.floor(beurt/2)]}”</em><p>Foutloos? Eén punt! Laat de jury de stand bijhouden.</p>`)
      knop(beurt===zinnen.length*2-1?'Naar de uitslag':'Volgende beurt',()=>toon(4,{beurt:beurt+1}))
-   }else winnaar('Oudste zoon')
+   }else winnaar('Matthias')
  } else {
    blok('<h1>Het chocoladeduel</h1>')
    if(state.tijd!=null){
      blok(`<em>${seconden(state.tijd)} seconden</em><p>Nu mogen jullie rustig genieten van de chocolade.</p>`)
-     winnaar('Jongste zoon')
+     winnaar('Artuur')
    } else if(!state.start){
      blok('<p>Leg ieder één chocolaatje voor je neer. Laat de jury aftellen en de klok bedienen.</p><p>Handen op tafel tot START verschijnt. Wie als eerste alle folie en het papieren bakje verwijderd heeft, wint. Eten komt later!</p>')
      knop('Start aftellen',()=>toon(6,{start:Date.now()+3000}))
@@ -92,13 +116,24 @@ function toon(stap, extra={}) {
      timer=setInterval(tik,25)
    }
  }
+ if(stap){
+   blok('<button class="sub" id="terug">← Terug</button>')
+   document.querySelector('#terug').onclick=()=>{
+     stopShow()
+     if(stap===4 && state.beurt) toon(4,{beurt:state.beurt-1})
+     else if(stap===6 && state.start) toon(6,{start:null,tijd:null})
+     else if(stap===2 && state.einde) toon(2,{einde:null})
+     else toon(stap-1)
+     soundtrack(Math.ceil(state.stap/2))
+   }
+ }
  main.focus({preventScroll:true})
  scrollTo(0,0)
 }
 function seconden(ms){return (ms/1000).toFixed(2).replace('.',',')}
 document.querySelector('#reset').onclick=()=>{
  if(confirm('Alle voortgang wissen en opnieuw beginnen?')){
-   stil()
+   stopShow()
    state={}
    toon(0)
  }

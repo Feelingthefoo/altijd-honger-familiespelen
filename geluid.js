@@ -5,7 +5,42 @@ let aan = true
 let audio, mix, ruis
 const melding = document.querySelector('#melding')
 const testknop = document.querySelector('#testgeluid')
-testknop.onclick = ()=>speel('test')
+const muziek = new Audio()
+const prijs = new Audio()
+let nummer = -1
+function soundtrack(n, klaar=0){
+  if(!aan) return
+  const start = speler=>speler.play().catch(e=>{
+    if(e.name!=='AbortError') melding.textContent='Tik op Test geluid om audio te starten.'
+  })
+  if(klaar){
+    prijs.src='OOT_SilverRupee'+klaar+'.wav'
+    start(prijs)
+  }
+  if(nummer!==n){
+    nummer=n
+    muziek.src='show'+n+'.mp3'
+    muziek.loop=n!==4
+  }
+  muziek.volume=n===4?0.78:0.23
+  if(klaar===3){
+    muziek.pause()
+    prijs.onended=()=>{if(aan && nummer===4) start(muziek)}
+  }else{
+    prijs.onended=null
+    if(muziek.paused) start(muziek)
+  }
+}
+function stopShow(){
+  muziek.pause()
+  prijs.pause()
+  nummer=-1
+  stil()
+}
+testknop.onclick = ()=>{
+  if(!aan) schakelaar.click()
+  speel('test')
+}
 try { aan = localStorage.getItem(voorkeur) !== 'uit' } catch {}
 
 function label(){
@@ -17,8 +52,8 @@ schakelaar.onclick = ()=>{
   aan = !aan
   label()
   try { localStorage.setItem(voorkeur, aan ? 'aan' : 'uit') } catch {}
-  if(aan) speel('bel')
-  else stil()
+  if(aan) soundtrack(Math.ceil(state.stap/2))
+  else stopShow()
 }
 
 function stil(){
