@@ -64,7 +64,8 @@ function toon(stap, extra={}) {
     }
  } else if(stap%2){
    const [titel,speler,materiaal,intro]=proeven[nr-1]
-   blok(`<h1>${titel}</h1><em>Sarah & ${speler}</em><p>${intro}</p><small>Leg klaar</small><h2>${materiaal}</h2>`)
+   const envelop=['eerste','tweede','derde'][nr-1]
+   blok(`<h1>${titel}</h1><em>Sarah & ${speler}</em><p>${intro}</p><small>Pak de ${envelop} envelop</small><h2>${materiaal}</h2>`)
    knop('Naar de spelregels')
  } else if(stap===2){
    blok(`<h1>De dropkus</h1><p>Ga tegenover elkaar staan en neem ieder een uiteinde tussen je lippen. Handen op de rug.</p><p>Eet rustig naar het midden, zoals in Lady en de Vagebond. Niet trekken. Is de veter op? Dan beslist de romantiek over de laatste centimeter.</p>`)

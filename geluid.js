@@ -4,7 +4,6 @@ const voorkeur = 'familiespelen26-geluid'
 let aan = true
 let audio, mix, ruis
 const melding = document.querySelector('#melding')
-const testknop = document.querySelector('#testgeluid')
 const muziek = new Audio()
 const prijs = new Audio()
 const doek = document.querySelector('#doek')
@@ -32,7 +31,7 @@ function soundtrack(n, klaar=0){
       if(automatisch && intro && aan && muziek.paused) doek.showModal()
       return
     }
-    if(e.name!=='AbortError') melding.textContent='Tik op Test geluid om audio te starten.'
+    if(e.name!=='AbortError') melding.textContent='Zet het spelgeluid uit en weer aan om opnieuw te proberen.'
   })
   if(klaar){
     prijs.src='OOT_SilverRupee'+klaar+'.wav'
@@ -58,10 +57,6 @@ function stopShow(){
   nummer=-1
   stil()
 }
-testknop.onclick = ()=>{
-  if(!aan) schakelaar.click()
-  speel('test')
-}
 try { aan = localStorage.getItem(voorkeur) !== 'uit' } catch {}
 
 function label(){
@@ -84,18 +79,17 @@ function stil(){
 }
 
 async function speel(effect){
-  if(!aan && effect!=='test') return
+  if(!aan) return
   try {
     stil()
     if(!audio || audio.state==='closed') audio = new AudioContext()
     mix = audio.createGain()
     const actief = mix
     if(audio.state !== 'running'){
-      melding.textContent = 'Tik op Test geluid als je niets hoort.'
       await audio.resume()
       if(actief!==mix) return
     }
-    melding.textContent = effect==='test' ? 'Vier tonen. Niets gehoord? Controleer het tabblad en de volumemixer.' : ''
+    melding.textContent = ''
     mix.gain.value = 0.65
     mix.connect(audio.destination)
     if(!ruis){
@@ -127,9 +121,7 @@ async function speel(effect){
       bron.start(t)
       bron.stop(t+duur)
     }
-    if(effect==='test'){
-      ;[392,494,587,784].forEach((hz,i)=>klank(i*0.42,hz,0.95,0.48))
-    } else if(effect==='aftellen'){
+    if(effect==='aftellen'){
       for(let i=0;i<3;i++) klank(i,523,0.42,0.65)
       for(let i=0;i<48;i++) klank(i/16,900+i*12,0.18,0.08+i*0.006,true)
       klank(3,1046,0.85,0.7)
