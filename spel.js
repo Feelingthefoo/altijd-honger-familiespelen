@@ -90,7 +90,7 @@ function toon(stap, extra={}) {
    if(beurt<zinnen.length*2){
      const ronde=1+Math.floor(beurt/2)
      blok(`<h1>Ronde ${ronde} van ${zinnen.length}</h1><small>${beurt%2?'Matthias':'Sarah'} is aan de beurt</small>
-     <p>Eet ${ronde===1?'één spekje':ronde+' spekjes, één voor één'}. Slik alles door. Zeg met een lege mond deze zin drie keer achter elkaar.</p>
+     <p>Stop ${ronde} ${ronde===1?'spekje':'spekjes'} in je mond. Zeg met volle mond deze zin drie keer achter elkaar.</p>
      <em>“${zinnen[Math.floor(beurt/2)]}”</em><p>Foutloos? Eén punt! Laat de jury de stand bijhouden.</p>`)
      knop(beurt===zinnen.length*2-1?'Naar de uitslag':'Volgende beurt',()=>toon(4,{beurt:beurt+1}))
    }else winnaar('Matthias')
