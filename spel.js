@@ -1,5 +1,5 @@
 const proeven = [
- ['Liefde gaat door de maag','je man','Eén uitgerolde dropveter','Vergeet Parijs. Vanavond ligt de stad van de liefde precies halverwege een dropveter.'],
+ ['Liefde gaat door de maag','Pieter','Eén uitgerolde dropveter','Vergeet Parijs. Vanavond ligt de stad van de liefde precies halverwege een dropveter.'],
  ['De grote spekjesstrijd','Matthias','Twaalf kleine spekjes','De jury let op uitspraak. Wie de jury aan het lachen maakt, krijgt eeuwige waardering en precies nul bonuspunten.'],
  ['Het chocoladeduel','Artuur','Twee Ferrero Rocher-chocolaatjes','Goudfolie. Twee paar handen. Eén vraag. Wie krijgt als eerste dat laatste eigenwijze stukje papier los?']
 ]
