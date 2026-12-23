@@ -7,16 +7,29 @@ const melding = document.querySelector('#melding')
 const testknop = document.querySelector('#testgeluid')
 const muziek = new Audio()
 const prijs = new Audio()
+const doek = document.querySelector('#doek')
+let eerstePoging = true
+document.querySelector('#openShow').onclick=()=>{
+  soundtrack(0)
+  doek.close()
+}
+document.querySelector('#zonder').onclick=()=>{
+  if(aan) schakelaar.click()
+  doek.close()
+}
 let nummer = -1
 muziek.addEventListener('ended',()=>{
   if(aan && nummer===4 && muziek.ended && state.stap===7) soundtrack(5)
 })
 function soundtrack(n, klaar=0){
   if(!aan) return
+  const automatisch = eerstePoging && n===0
+  eerstePoging=false
   const start = speler=>speler.play().catch(e=>{
     if(n===0 && e.name==='NotAllowedError' && nummer===0){
       const intro=document.querySelector('#intro')
       if(intro) intro.textContent='♫ Tik om de openingsmuziek te starten'
+      if(automatisch && intro && aan && muziek.paused) doek.showModal()
       return
     }
     if(e.name!=='AbortError') melding.textContent='Tik op Test geluid om audio te starten.'
